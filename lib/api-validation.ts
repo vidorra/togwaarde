@@ -1,5 +1,3 @@
-import DOMPurify from 'isomorphic-dompurify'
-
 /**
  * reCAPTCHA verification result
  */
@@ -47,6 +45,7 @@ export async function verifyRecaptcha(token: string): Promise<RecaptchaResult> {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
       body: new URLSearchParams({ secret: secretKey, response: token }).toString(),
+      signal: AbortSignal.timeout(10_000),
     })
 
     const data = await response.json() as RecaptchaResult
@@ -59,119 +58,74 @@ export async function verifyRecaptcha(token: string): Promise<RecaptchaResult> {
       'error-codes': data['error-codes']
     }
   } catch (error) {
-    console.error('reCAPTCHA verification failed:', error)
+    console.error('reCAPTCHA verification failed:', error instanceof Error ? error.message : 'Unknown error')
     return { success: false, score: 0 }
   }
 }
 
-/**
- * Sanitize text input - removes all HTML/scripts
- * @param str - Input string to sanitize
- * @returns Cleaned string
- */
-function sanitizeText(str: string | undefined): string {
-  if (!str) return ''
-  return DOMPurify.sanitize(str, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] }).trim()
-}
+// Alleen strings; regeleinden en stuurtekens eruit voor velden die in
+// mailheaders kunnen belanden (naam, onderwerp).
+const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '')
+// eslint-disable-next-line no-control-regex
+const oneLine = (v: unknown): string => str(v).replace(/[\u0000-\u001f\u007f]+/g, ' ')
+
+const EMAIL_REGEX = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]{2,}$/
 
 /**
- * Validate and sanitize contact form input
+ * Validate and sanitize contact form input.
+ * De mail gaat als platte tekst weg, dus geen HTML-sanitizer nodig (die maakte
+ * van "&" in een bericht "&amp;"). Alleen < en > gaan eruit.
  * @param data - Form data object
  * @returns {ValidationResult} Validation result with sanitized data or errors
  */
 export function validateContactInput(data: Record<string, unknown>): ValidationResult {
   const errors: string[] = []
 
-  // Validate name
-  const name = (data.name as string)?.trim()
+  const name = oneLine(data.name)
   if (!name || name.length < 2 || name.length > 100) {
-    errors.push('Name must be between 2 and 100 characters')
+    errors.push('Naam moet tussen 2 en 100 tekens lang zijn.')
   }
 
-  // Validate email
-  const email = (data.email as string)?.trim()
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!email || !emailRegex.test(email) || email.length > 254) {
-    errors.push('Valid email address is required')
+  const email = str(data.email)
+  if (!email || !EMAIL_REGEX.test(email) || email.length > 254) {
+    errors.push('Vul een geldig e-mailadres in.')
   }
 
-  // Validate message
-  const message = (data.message as string)?.trim()
+  const message = str(data.message)
   if (!message || message.length < 10 || message.length > 5000) {
-    errors.push('Message must be between 10 and 5000 characters')
+    errors.push('Het bericht moet tussen 10 en 5000 tekens lang zijn.')
   }
 
-  // Validate type
-  const type = (data.type as string)?.trim()
+  const type = str(data.type)
   if (!['feedback', 'contact'].includes(type)) {
-    errors.push('Invalid message type')
+    errors.push('Ongeldig soort bericht.')
   }
 
-  // Check for obvious spam patterns
-  const suspiciousPatterns = [
-    /https?:\/\/[^\s]+/gi, // Multiple URLs
-    /\b(buy now|click here|free money|win big|viagra|casino|lottery|investment opportunity)\b/gi,
-    /(.)\\1{15,}/, // Too many repeated characters
-    /[A-Z]{20,}/, // Excessive caps
-  ]
+  const subject = oneLine(data.subject).slice(0, 200)
 
-  const subject = (data.subject as string) || ''
-  const fullText = `${name} ${subject} ${message}`.toLowerCase()
-  const suspiciousMatches = suspiciousPatterns.filter(pattern => pattern.test(fullText))
+  // Duidelijke spampatronen. Een of twee links mag (een ouder die een
+  // product noemt), meer niet.
+  const fullText = `${name} ${subject} ${message}`
+  const urlCount = (fullText.match(/https?:\/\/\S+/gi) || []).length
+  const suspicious =
+    urlCount > 2 ||
+    /\b(buy now|click here|free money|win big|viagra|casino|lottery|investment opportunity)\b/i.test(fullText) ||
+    /(.)\1{15,}/.test(fullText) || // Te veel herhaalde tekens
+    /[A-Z]{25,}/.test(fullText) // Lange reeks hoofdletters
 
-  if (suspiciousMatches.length > 0) {
-    errors.push('Message contains suspicious content')
+  if (suspicious) {
+    errors.push('Het bericht lijkt op spam. Haal extra links of herhaalde tekens weg en probeer het opnieuw.')
   }
 
   return {
     isValid: errors.length === 0,
     errors,
     sanitized: {
-      name: sanitizeText(name),
-      email: email?.toLowerCase().trim() || '',
-      subject: sanitizeText(subject),
-      message: sanitizeText(message),
-      type: type || ''
+      name: name.replace(/[<>]/g, ''),
+      email: email.toLowerCase(),
+      subject: subject.replace(/[<>]/g, ''),
+      message: message.replace(/[<>]/g, ''),
+      type
     }
-  }
-}
-
-/**
- * Get reCAPTCHA configuration from environment
- * @returns Object with reCAPTCHA config values
- */
-export function getRecaptchaConfig(): {
-  secretKey: string | undefined
-  enabled: boolean
-} {
-  const secretKey = process.env.RECAPTCHA_SECRET_KEY
-  return {
-    secretKey,
-    enabled: !!secretKey
-  }
-}
-
-/**
- * Get EmailJS configuration from environment
- * @returns Object with EmailJS config values
- */
-export function getEmailJSConfig(): {
-  publicKey: string | undefined
-  privateKey: string | undefined
-  serviceId: string | undefined
-  templateId: string | undefined
-  isValid: boolean
-} {
-  const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-  const privateKey = process.env.EMAILJS_PRIVATE_KEY
-  const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID
-  const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
-
-  return {
-    publicKey,
-    privateKey,
-    serviceId,
-    templateId,
-    isValid: !!(privateKey && serviceId && templateId)
   }
 }

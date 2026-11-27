@@ -15,7 +15,6 @@
     "db:setup": "npm run db:generate && npm run db:migrate && npm run db:migrate-data"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@microsoft/clarity": "^1.0.0",
     "@types/pg": "^8.15.5",
     "bcryptjs": "^3.0.3",
@@ -23,7 +22,6 @@
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.45.2",
     "ioredis": "^5.9.1",
-    "isomorphic-dompurify": "^2.35.0",
     "jsdom": "^27.0.0",
     "jsonwebtoken": "^9.0.2",
     "jspdf": "^4.2.1",

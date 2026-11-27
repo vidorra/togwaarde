@@ -17,7 +17,7 @@ const ContactModal = ({ isOpen, onClose }) => {
   const [errorMessage, setErrorMessage] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
   const [touchedFields, setTouchedFields] = useState({})
-  const { isReady: recaptchaReady, executeRecaptcha } = useRecaptcha()
+  const { executeRecaptcha } = useRecaptcha()
 
   // Validate individual fields
   const validateField = (name, value) => {
@@ -118,78 +118,32 @@ const ContactModal = ({ isOpen, onClose }) => {
     }
 
     try {
-      // Get reCAPTCHA token (optional)
-      let recaptchaToken = null
-      if (recaptchaReady) {
-        try {
-          recaptchaToken = await executeRecaptcha('contact_form')
-          if (!recaptchaToken) {
-            console.warn('reCAPTCHA token generation failed, proceeding without it')
-          }
-        } catch (error) {
-          console.warn('reCAPTCHA execution failed:', error)
-        }
-      } else {
-        console.warn('reCAPTCHA not ready, proceeding without it')
+      const recaptchaToken = await executeRecaptcha('contact_form')
+
+      const response = await fetch('/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          type: formData.type,
+          recaptchaToken
+        })
+      })
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        setSubmitStatus(response.status === 429 ? 'ratelimit' : 'error')
+        setErrorMessage(
+          typeof data?.error === 'string' && data.error
+            ? data.error
+            : 'Er ging iets mis. Probeer het opnieuw of mail naar info@vidorra.nl'
+        )
+        return
       }
 
-      // Send email directly via EmailJS client-side
-      const { default: emailjs } = await import('@emailjs/browser')
-      
-      // Check if environment variables are available
-      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID
-      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
-      
-      console.log('=== CLIENT EMAILJS DEBUG v2 ===')
-      console.log('All env vars:', Object.keys(process.env).filter(key => key.includes('EMAIL')))
-      console.log('Public Key:', publicKey ? `...${publicKey.slice(-3)}` : 'NOT SET')
-      console.log('Service ID:', serviceId ? `...${serviceId.slice(-3)}` : 'NOT SET')
-      console.log('Template ID:', templateId ? `...${templateId.slice(-3)}` : 'NOT SET')
-      console.log('Raw values:')
-      console.log('- NEXT_PUBLIC_EMAILJS_PUBLIC_KEY:', process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ? 'EXISTS' : 'MISSING')
-      console.log('- NEXT_PUBLIC_EMAILJS_SERVICE_ID:', process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ? 'EXISTS' : 'MISSING')
-      console.log('- NEXT_PUBLIC_EMAILJS_TEMPLATE_ID:', process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ? 'EXISTS' : 'MISSING')
-      console.log('===============================')
-      
-      if (!publicKey || !serviceId || !templateId) {
-        throw new Error(`EmailJS not configured. Missing: ${[
-          !publicKey && 'PUBLIC_KEY',
-          !serviceId && 'SERVICE_ID', 
-          !templateId && 'TEMPLATE_ID'
-        ].filter(Boolean).join(', ')}`)
-      }
-      
-      // Initialize EmailJS
-      emailjs.init(publicKey)
-      
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        subject: formData.subject || `${formData.type === 'feedback' ? 'Feedback' : 'Contact'} van ${formData.name}`,
-        message: formData.message,
-        message_type: formData.type,
-        to_email: 'info@vidorra.nl',
-        reply_to: formData.email,
-        timestamp: new Date().toLocaleString('nl-NL', { 
-          timeZone: 'Europe/Amsterdam',
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit'
-        })
-      }
-      
-      console.log('Sending email via client-side EmailJS with environment variables...')
-      
-      await emailjs.send(
-        serviceId,
-        templateId,
-        templateParams
-      )
-      
-      console.log('Email sent successfully!')
       setSubmitStatus('success')
       
       // Reset form after successful submission
@@ -209,9 +163,9 @@ const ContactModal = ({ isOpen, onClose }) => {
       }, 2500)
       
     } catch (error) {
-      console.error('Error sending message:', error)
+      console.error('Error sending message')
       setSubmitStatus('error')
-      setErrorMessage(error.message || 'Er ging iets mis. Probeer het later opnieuw.')
+      setErrorMessage('Er ging iets mis. Probeer het opnieuw of mail naar info@vidorra.nl')
     } finally {
       setIsSubmitting(false)
     }
