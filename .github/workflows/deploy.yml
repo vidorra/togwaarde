@@ -52,7 +52,7 @@ jobs:
           build-args: |
             GIT_SHA=${{ github.sha }}
             NEXT_PUBLIC_SITE_URL=https://togwaarde.nl
-            NEXT_PUBLIC_RECAPTCHA_SITE_KEY=6LcDZNErAAAAADxTRPuyx7oBmk_JziaOi1UlZFvn
+            NEXT_PUBLIC_RECAPTCHA_SITE_KEY=6LdMlj0tAAAAABbCRUQq1lfCTlxlB14uBzhOh6bi
           cache-from: type=registry,ref=${{ env.IMAGE }}:buildcache
           cache-to: type=registry,ref=${{ env.IMAGE }}:buildcache,mode=min
           provenance: false
