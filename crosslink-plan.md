@@ -99,6 +99,8 @@ op dezelfde twee artikelen heen en weer; de tabellen hierboven variëren bewust.
       `/kennisbank/slaapt-baby-slecht-check-voeding`
 - [x] Fase 3.3: zustersite-blok op beide partnerspagina's
 - [x] Fase 3.4: gedeelde Organization ("Vidorra") met sameAs naar beide domeinen
-      in de schema markup van beide sites
+      in de schema markup van beide sites. Sinds 10-12-2026 heet de publisher op
+      beide sites "Webbureau Noord" (de verantwoordelijke uit de privacyverklaring
+      van flesvoeding), zonder url en sameAs.
 
 Meetpunten checken vanaf ~half augustus 2026 (zie hierboven).

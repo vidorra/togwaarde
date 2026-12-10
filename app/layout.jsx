@@ -74,12 +74,7 @@ export default function RootLayout({ children }) {
               },
               "publisher": {
                 "@type": "Organization",
-                "name": "Vidorra",
-                "url": "https://togwaarde.nl",
-                "sameAs": [
-                  "https://togwaarde.nl",
-                  "https://flesvoedingcalculator.nl"
-                ]
+                "name": "Webbureau Noord"
               }
             })
           }}
