@@ -150,18 +150,9 @@ export default function PrivacyBeleidPage() {
             <Cookie className="w-5 h-5 mr-2 text-primary" />
             Wat uw browser onthoudt
           </h2>
-          <p className="text-gray-700 leading-relaxed mb-4">
-            Wij plaatsen geen cookies. Wel bewaart uw browser een paar gegevens in zijn eigen opslag:
-          </p>
-          <Lijst
-            items={[
-              'of uw bezoek al geteld is. Dat verdwijnt als u het tabblad sluit;',
-              'de regio en de buitentemperatuur voor de calculator, zie hieronder.',
-            ]}
-          />
-          <p className="text-gray-700 leading-relaxed mt-4">
-            Die gegevens blijven op uw toestel en komen niet op onze server. U kunt ze wissen via de instellingen van
-            uw browser.
+          <p className="text-gray-700 leading-relaxed">
+            Wij plaatsen geen cookies. Wel onthoudt uw browser in zijn eigen opslag of uw bezoek al geteld is, zodat
+            wij het niet dubbel tellen. Dat gegeven blijft op uw toestel en verdwijnt als u het tabblad sluit.
           </p>
         </div>
 
@@ -172,19 +163,20 @@ export default function PrivacyBeleidPage() {
             De buitentemperatuur in de calculator
           </h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            De calculator toont de verwachte buitentemperatuur van vannacht. Daarvoor gebeurt het volgende in uw
+            De calculator toont de verwachte buitentemperatuur van vannacht. Die vraagt onze server op, niet uw
             browser:
           </p>
           <Lijst
             items={[
-              'Uw browser vraagt bij ipapi.co in welke regio u ongeveer bent. ipapi.co ontvangt daarvoor uw IP-adres en stuurt een plaats bij benadering terug.',
-              'Met de coördinaten van die plaats haalt uw browser de weersverwachting op bij Open-Meteo. Ook Open-Meteo ontvangt daarbij uw IP-adres.',
-              'Uw browser bewaart de regio en de temperatuur, zodat dit niet bij elk bezoek opnieuw hoeft. Na een dag (regio) of een uur (temperatuur) vraagt hij ze opnieuw op.',
+              'Cloudflare, waar het verkeer naar onze site langs loopt, leidt uit uw IP-adres af in welke plaats u ongeveer bent en geeft die plaats door aan onze server.',
+              'Lukt dat niet, dan gebruikt onze server de tijdzone van uw browser, bijvoorbeeld Europe/Amsterdam, en neemt hij een vast punt in dat land.',
+              'Onze server rondt de plaats af op een raster van ongeveer 30 bij 20 kilometer en vraagt voor dat vak de weersverwachting op bij Open-Meteo. Open-Meteo krijgt uw IP-adres niet.',
             ]}
           />
           <p className="text-gray-700 leading-relaxed mt-4">
-            Wij ontvangen uw locatie niet en slaan haar niet op. Lukt het opvragen niet, dan schat de calculator de
-            temperatuur aan de hand van het seizoen.
+            Wij slaan uw locatie niet op. De server onthoudt per vak een uur lang alleen de verwachting, zonder te
+            weten wie erom vroeg. Lukt het opvragen niet, dan schat de calculator de temperatuur aan de hand van het
+            seizoen.
           </p>
         </div>
 

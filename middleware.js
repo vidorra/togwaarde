@@ -74,8 +74,6 @@ const getCSPHeader = (nonce) => {
       'https://*.googletagmanager.com',
       'https://api.emailjs.com',
       'https://www.google.com/recaptcha/',
-      'https://ipapi.co',
-      'https://api.open-meteo.com',
       'https://www.clarity.ms',
       'https://*.clarity.ms',
       'https://stats.server.devjens.nl',
