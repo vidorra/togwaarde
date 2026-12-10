@@ -10,12 +10,14 @@ const getSiteKey = () => {
 }
 
 // reCAPTCHA v3. Het contactformulier stuurt zonder token niets: de server
-// weigert het bericht dan.
-export const useRecaptcha = () => {
+// weigert het bericht dan. `actief` = false laadt niets: het Google-script komt
+// pas op de pagina als iemand het formulier opent, niet bij elk bezoek.
+export const useRecaptcha = (actief = true) => {
   const [isLoaded, setIsLoaded] = useState(false)
   const [isReady, setIsReady] = useState(false)
 
   useEffect(() => {
+    if (!actief) return
     const siteKey = getSiteKey()
     if (!siteKey) {
       console.warn('reCAPTCHA site key not configured')
@@ -57,7 +59,7 @@ export const useRecaptcha = () => {
       script?.removeEventListener('load', onLoad)
       script?.removeEventListener('error', onError)
     }
-  }, [])
+  }, [actief])
 
   // Token ophalen. Werkt ook als het script net klaar is maar de state nog niet.
   const executeRecaptcha = async (action = 'submit') => {

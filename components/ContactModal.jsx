@@ -17,7 +17,7 @@ const ContactModal = ({ isOpen, onClose }) => {
   const [errorMessage, setErrorMessage] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
   const [touchedFields, setTouchedFields] = useState({})
-  const { executeRecaptcha } = useRecaptcha()
+  const { executeRecaptcha } = useRecaptcha(isOpen)
 
   // Validate individual fields
   const validateField = (name, value) => {
