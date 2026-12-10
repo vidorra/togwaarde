@@ -1,12 +1,49 @@
 import Layout from '../../components/Layout'
 import Link from 'next/link'
-import { Shield, ArrowRight, Home, Eye, Cookie, Mail, Lock } from 'lucide-react'
+import { Shield, ArrowRight, Home, Eye, Cookie, Mail, Lock, BarChart3, Globe } from 'lucide-react'
 import { VERANTWOORDELIJKE } from '../../lib/verantwoordelijke'
+
+// Datum waarop deze tekst voor het laatst naast de code is gelegd.
+const NAGEKEKEN = '10 december 2026'
 
 export const metadata = {
   title: 'Privacy Beleid | TOGWaarde.nl',
-  description: 'Privacybeleid van TOGWaarde.nl - Hoe wij omgaan met uw persoonlijke gegevens volgens de AVG.',
+  description: 'Welke gegevens TOGWaarde.nl verwerkt: cookieloze bezoekersstatistieken, anonieme tellingen en het contactformulier.',
 }
+
+const kaart = 'bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6'
+const kop = 'text-lg font-medium text-gray-800 mb-4 flex items-center'
+
+function Lijst({ items }) {
+  return (
+    <ul className="space-y-2 text-gray-700">
+      {items.map((item) => (
+        <li key={item} className="flex items-start space-x-2">
+          <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-2"></div>
+          <span className="leading-relaxed">{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const TELLINGEN = [
+  [
+    'Bezoek',
+    'Dat er een bezoek was. Eén telling per sessie.',
+    'Weten hoeveel mensen de site gebruiken.',
+  ],
+  [
+    'Berekening',
+    'Dat er een berekening was, met de kamertemperatuur in stappen van twee graden, de TOG-waarde, de slaapsituatie, de leeftijdsgroep en het advies dat de calculator gaf.',
+    'Zien hoe de calculator gebruikt wordt en waar hij beter kan.',
+  ],
+  [
+    'Productklik',
+    'Welk product aangeklikt werd, en op welke pagina.',
+    'Weten welke producten nuttig zijn.',
+  ],
+]
 
 export default function PrivacyBeleidPage() {
   return (
@@ -29,21 +66,20 @@ export default function PrivacyBeleidPage() {
             Privacy Beleid
           </h1>
           <p className="text-gray-600">
-            Laatst bijgewerkt: 10 december 2026
+            Laatst bijgewerkt: {NAGEKEKEN}
           </p>
         </div>
 
         {/* Intro */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
+        <div className={kaart}>
           <p className="text-gray-700 leading-relaxed">
-            Bij TOGWaarde.nl respecteren wij uw privacy en zijn wij transparant over hoe wij omgaan met uw persoonlijke gegevens. 
-            Dit privacybeleid legt uit welke gegevens wij verzamelen, hoe wij deze gebruiken en welke rechten u heeft volgens de 
-            Algemene Verordening Gegevensbescherming (AVG).
+            TOGWaarde.nl werkt zonder account, zonder trackingcookies en zonder advertentienetwerken. Hieronder leest u
+            welke gegevens er wel verwerkt worden, door wie en waarom.
           </p>
         </div>
 
         {/* Verantwoordelijke */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
+        <div className={kaart}>
           <h2 className="text-lg font-medium text-gray-800 mb-4">
             Wie is verantwoordelijk?
           </h2>
@@ -56,304 +92,141 @@ export default function PrivacyBeleidPage() {
           </p>
         </div>
 
-        {/* Gegevens die wij verzamelen */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 flex items-center">
+        {/* Umami */}
+        <div className={kaart}>
+          <h2 className={kop}>
             <Eye className="w-5 h-5 mr-2 text-primary" />
-            Welke gegevens verzamelen wij?
+            Bezoekersstatistieken
           </h2>
-          
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-medium text-gray-800 mb-2">Gegevens die u vrijwillig verstrekt:</h3>
-              <ul className="space-y-1 text-sm text-gray-600 ml-4">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Baby's gewicht en leeftijd (alleen voor calculatie, niet opgeslagen)</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>E-mailadres bij het sturen van contactberichten</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Naam en bericht inhoud bij contact formulier</span>
-                </li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 className="font-medium text-gray-800 mb-2">Automatisch verzamelde gegevens:</h3>
-              <ul className="space-y-1 text-sm text-gray-600 ml-4">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>IP-adres (geanonimiseerd voor analytics)</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Browser type en versie</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Bezochte pagina's en tijdstip van bezoek</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Apparaat informatie (desktop/mobiel)</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Hoe wij gegevens gebruiken */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Hoe gebruiken wij uw gegevens?
-          </h2>
-          
-          <div className="space-y-3">
-            <div className="border-l-4 border-primary pl-4">
-              <h3 className="font-medium text-gray-800 mb-1">Voor de calculator functie:</h3>
-              <p className="text-sm text-gray-600">
-                Gewicht en leeftijd worden alleen gebruikt voor de berekening en <strong>niet opgeslagen</strong> op onze servers.
-              </p>
-            </div>
-            
-            <div className="border-l-4 border-green-500 pl-4">
-              <h3 className="font-medium text-gray-800 mb-1">Voor website verbetering:</h3>
-              <p className="text-sm text-gray-600">
-                Geanonimiseerde gebruiksstatistieken helpen ons de website te verbeteren en populaire content te identificeren.
-              </p>
-            </div>
-            
-            <div className="border-l-4 border-blue-500 pl-4">
-              <h3 className="font-medium text-gray-800 mb-1">Voor klantenservice:</h3>
-              <p className="text-sm text-gray-600">
-                Contact gegevens worden alleen gebruikt om uw vragen te beantwoorden.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Cookies */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 flex items-center">
-            <Cookie className="w-5 h-5 mr-2 text-primary" />
-            Cookies en tracking
-          </h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-medium text-gray-800 mb-3">Essentiële cookies:</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Voorkeursinstellingen onthouden</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Sessie informatie bewaren</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Beveiliging waarborgen</span>
-                </li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 className="font-medium text-gray-800 mb-3">Analytische cookies:</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Google Analytics (geanonimiseerd)</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Microsoft Clarity voor gebruikersgedrag</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Gebruiksstatistieken verzamelen</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Website prestaties monitoren</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Microsoft Clarity */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Microsoft Clarity
-          </h2>
-          
-          <p className="text-gray-700 mb-4">
-            Wij gebruiken Microsoft Clarity om inzicht te krijgen in hoe bezoekers onze website gebruiken. 
-            Clarity verzamelt informatie over gebruikersgedrag zoals klikken, scrollen en muis bewegingen 
-            om ons te helpen de website te verbeteren.
+          <p className="text-gray-700 leading-relaxed mb-4">
+            Om te zien hoe de site gebruikt wordt, gebruiken wij Umami. Dat programma draait op onze eigen server en
+            plaatst geen cookies. Het slaat uw IP-adres niet op en kan u niet volgen op andere websites. Umami houdt bij:
           </p>
-          
-          <div className="bg-blue-50 rounded-xl p-4 border border-blue-200">
-            <h3 className="font-medium text-blue-900 mb-2">Wat verzamelt Clarity?</h3>
-            <ul className="text-sm text-blue-800 space-y-1">
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Algemene gebruikspatronen en navigatie</span>
-                </li>
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Klik- en scroll gedrag (geanonimiseerd)</span>
-                </li>
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Technische informatie over uw browser en apparaat</span>
-                </li>
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Prestatie gegevens van de website</span>
-                </li>
-            </ul>
-            <p className="text-xs text-blue-700 mt-3">
-              Voor meer informatie zie het <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer" className="underline">Microsoft Privacy Statement</a>.
-            </p>
-          </div>
+          <Lijst
+            items={[
+              'welke pagina’s bekeken worden;',
+              'via welke site of zoekmachine bezoekers binnenkomen;',
+              'het type browser, besturingssysteem en apparaat;',
+              'het land en de regio of plaats, afgeleid uit de verbinding.',
+            ]}
+          />
         </div>
 
-        {/* Gegevens delen */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Delen wij uw gegevens?
+        {/* Eigen tellingen */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <BarChart3 className="w-5 h-5 mr-2 text-primary" />
+            Wat wij zelf tellen
           </h2>
-          
-          <div className="bg-green-50 rounded-xl p-4 border border-green-200">
-            <p className="text-green-800 mb-3 font-medium">Wij verkopen of verhuren NOOIT uw persoonlijke gegevens aan derden.</p>
-            <p className="text-sm text-green-700">
-              Uw gegevens kunnen alleen worden gedeeld in de volgende situaties:
-            </p>
-            <ul className="text-sm text-green-700 mt-2 space-y-1">
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Met uw expliciete toestemming</span>
-                </li>
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Bij wettelijke verplichting</span>
-                </li>
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Voor technische dienstverlening (zoals hosting)</span>
-                </li>
-            </ul>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-300 text-left">
+              <thead>
+                <tr className="bg-white">
+                  <th className="border border-gray-300 px-4 py-2 font-medium text-gray-800">Wat</th>
+                  <th className="border border-gray-300 px-4 py-2 font-medium text-gray-800">Wat wij opslaan</th>
+                  <th className="border border-gray-300 px-4 py-2 font-medium text-gray-800">Waarom</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TELLINGEN.map(([wat, opslag, waarom], i) => (
+                  <tr key={wat} className={i % 2 === 1 ? 'bg-white' : undefined}>
+                    <td className="border border-gray-300 px-4 py-2 font-medium text-gray-800 align-top">{wat}</td>
+                    <td className="border border-gray-300 px-4 py-2 text-gray-700 align-top">{opslag}</td>
+                    <td className="border border-gray-300 px-4 py-2 text-gray-700 align-top">{waarom}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+          <p className="text-gray-700 leading-relaxed mt-4">
+            Bij die tellingen slaan wij geen IP-adres, geen naam en geen ander gegeven op waarmee wij u kunnen
+            herkennen.
+          </p>
+        </div>
+
+        {/* Browseropslag */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <Cookie className="w-5 h-5 mr-2 text-primary" />
+            Wat uw browser onthoudt
+          </h2>
+          <p className="text-gray-700 leading-relaxed">
+            Wij plaatsen geen cookies. Wel bewaren wij één kleine waarde in de opslag van uw eigen browser: of uw
+            bezoek al geteld is. Die waarde blijft op uw toestel, wordt niet doorgestuurd en verdwijnt als u het
+            tabblad sluit.
+          </p>
+        </div>
+
+        {/* Contactformulier */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <Mail className="w-5 h-5 mr-2 text-primary" />
+            Het contactformulier
+          </h2>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            Stuurt u ons een bericht, dan verwerken wij uw naam, uw e-mailadres, het onderwerp en uw bericht om u te
+            kunnen antwoorden. Wij gebruiken die gegevens voor niets anders.
+          </p>
+          <Lijst
+            items={[
+              'Het bericht wordt als e-mail naar ons verstuurd via Resend, een dienst voor het versturen van e-mail.',
+              'Tegen spam gebruiken wij Google reCAPTCHA. Dat script van Google wordt alleen geladen op de contactpagina en als u het contactvenster opent. Google ontvangt dan onder meer uw IP-adres en gegevens over uw browser.',
+              'Om misbruik te beperken onthoudt de server een kwartier lang hoeveel berichten er van hetzelfde IP-adres komen. Daarna verdwijnt die telling vanzelf.',
+              'Uw bericht blijft in onze mailbox zolang dat nodig is om uw vraag af te handelen.',
+            ]}
+          />
+        </div>
+
+        {/* Derden */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <Globe className="w-5 h-5 mr-2 text-primary" />
+            Diensten van anderen
+          </h2>
+          <Lijst
+            items={[
+              'De site draait op een server van Hetzner in de Europese Unie. Zoals bij elke website ontvangt de server technische gegevens zoals uw IP-adres om de pagina te kunnen tonen.',
+              'Het verkeer loopt via Cloudflare, dat de site beschermt en sneller maakt. Ook Cloudflare ontvangt daarbij technische gegevens zoals uw IP-adres.',
+              'De lettertypen van de site komen van Google Fonts. Uw browser haalt ze daar op, waarbij Google uw IP-adres en gegevens over uw browser ontvangt.',
+              'Op sommige pagina’s tonen wij producten van webwinkels zoals bol. De productfoto’s komen van de servers van die winkels, die daarbij technische gegevens zoals uw IP-adres ontvangen. Wij laden geen scripts van die winkels. Klikt u door, dan geldt op hun site hun eigen privacybeleid.',
+            ]}
+          />
         </div>
 
         {/* Uw rechten */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 flex items-center">
+        <div className={kaart}>
+          <h2 className={kop}>
             <Lock className="w-5 h-5 mr-2 text-primary" />
-            Uw rechten (AVG)
+            Uw rechten
           </h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-medium text-gray-800 mb-3">U heeft het recht op:</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span><strong>Inzage</strong> - Welke gegevens hebben wij van u?</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span><strong>Rectificatie</strong> - Onjuiste gegevens corrigeren</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span><strong>Verwijdering</strong> - Uw gegevens laten wissen</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span><strong>Beperking</strong> - Gebruik van gegevens beperken</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span><strong>Overdraagbaarheid</strong> - Gegevens overdragen</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span><strong>Bezwaar</strong> - Tegen verwerking bezwaar maken</span>
-                </li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 className="font-medium text-gray-800 mb-3">Hoe uw rechten uitoefenen:</h3>
-              <div className="bg-blue-50 rounded-xl p-4 border border-blue-200">
-                <p className="text-sm text-blue-800 mb-2">Stuur een e-mail naar:</p>
-                <p className="font-medium text-blue-900">info@vidorra.nl</p>
-                <p className="text-xs text-blue-700 mt-2">
-                  Wij reageren binnen 30 dagen op uw verzoek.
-                </p>
-              </div>
-            </div>
-          </div>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            U kunt ons vragen welke gegevens wij over u hebben, ze laten verbeteren of laten wissen, of bezwaar maken
+            tegen een verwerking. In de praktijk gaat dat alleen over berichten die u ons stuurde: de tellingen zijn
+            anoniem en kunnen wij niet aan u koppelen.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            Stuur uw vraag via het contactformulier of per e-mail aan info@vidorra.nl. Bent u niet tevreden over hoe
+            wij met uw gegevens omgaan, dan kunt u een klacht indienen bij de{' '}
+            <a
+              href="https://www.autoriteitpersoonsgegevens.nl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              Autoriteit Persoonsgegevens
+            </a>.
+          </p>
         </div>
 
-        {/* Beveiliging */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
+        {/* Wijzigingen */}
+        <div className={kaart}>
           <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Hoe beveiligen wij uw gegevens?
+            Wijzigingen
           </h2>
-          
-          <div className="grid md:grid-cols-3 gap-4">
-            <div className="text-center p-4 bg-gray-50 rounded-xl">
-              <Lock className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-medium text-gray-800 mb-1">SSL Versleuteling</h3>
-              <p className="text-xs text-gray-600">HTTPS verbinding voor alle data</p>
-            </div>
-            
-            <div className="text-center p-4 bg-gray-50 rounded-xl">
-              <Shield className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-medium text-gray-800 mb-1">Beveiligde Servers</h3>
-              <p className="text-xs text-gray-600">EU-gehoste, beveiligde datacenters</p>
-            </div>
-            
-            <div className="text-center p-4 bg-gray-50 rounded-xl">
-              <Eye className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-medium text-gray-800 mb-1">Minimale Data</h3>
-              <p className="text-xs text-gray-600">Alleen noodzakelijke gegevens</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Bewaarperiode */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Hoe lang bewaren wij uw gegevens?
-          </h2>
-          
-          <div className="space-y-3">
-            <div className="flex justify-between py-2 border-b border-gray-100">
-              <span className="text-gray-600">Calculator gegevens:</span>
-              <span className="font-medium text-gray-800">Niet opgeslagen</span>
-            </div>
-            <div className="flex justify-between py-2 border-b border-gray-100">
-              <span className="text-gray-600">Contact berichten:</span>
-              <span className="font-medium text-gray-800">3 jaar</span>
-            </div>
-            <div className="flex justify-between py-2 border-b border-gray-100">
-              <span className="text-gray-600">Analytics (geanonimiseerd):</span>
-              <span className="font-medium text-gray-800">2 jaar</span>
-            </div>
-            <div className="flex justify-between py-2">
-              <span className="text-gray-600">Technische logs:</span>
-              <span className="font-medium text-gray-800">6 maanden</span>
-            </div>
-          </div>
+          <p className="text-gray-700 leading-relaxed">
+            Verandert er iets aan wat wij verwerken, dan passen wij dit privacybeleid aan. Laatst nagekeken op{' '}
+            {NAGEKEKEN}.
+          </p>
         </div>
 
         {/* Contact */}
@@ -363,11 +236,10 @@ export default function PrivacyBeleidPage() {
             Vragen over privacy?
           </h2>
           <p className="text-white/90 mb-4">
-            Heeft u vragen over dit privacybeleid of over hoe wij omgaan met uw gegevens? 
-            Neem dan contact met ons op.
+            Heeft u vragen over dit privacybeleid of over hoe wij omgaan met uw gegevens? Neem dan contact met ons op.
           </p>
-          <Link 
-            href="/contact"
+          <Link
+            href="/contact/"
             className="bg-white/20 hover:bg-white/30 backdrop-blur text-white font-medium py-3 px-6 rounded-xl transition-all inline-flex items-center"
           >
             <ArrowRight className="w-5 h-5 mr-2" />
