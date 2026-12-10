@@ -73,7 +73,7 @@ export function getGeschatteBuitenTemp(): number {
  *
  * De browser vraagt alleen onze eigen route /api/buitentemp/. Die bepaalt de
  * regio uit de locatie die Cloudflare meestuurt (of uit de tijdzone die we
- * hier meegeven) en haalt de verwachting bij Open-Meteo op. Zo krijgt geen
+ * hier meegeven) en haalt de verwachting bij MET Norway op. Zo krijgt geen
  * andere partij het IP-adres van de bezoeker. Staat zo in het privacybeleid.
  *
  * Tot het antwoord binnen is, of als het mislukt, staat er een schatting op

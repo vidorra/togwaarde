@@ -170,13 +170,29 @@ export default function PrivacyBeleidPage() {
             items={[
               'Cloudflare, waar het verkeer naar onze site langs loopt, leidt uit uw IP-adres af in welke plaats u ongeveer bent en geeft die plaats door aan onze server.',
               'Lukt dat niet, dan gebruikt onze server de tijdzone van uw browser, bijvoorbeeld Europe/Amsterdam, en neemt hij een vast punt in dat land.',
-              'Onze server rondt de plaats af op een raster van ongeveer 30 bij 20 kilometer en vraagt voor dat vak de weersverwachting op bij Open-Meteo. Open-Meteo krijgt uw IP-adres niet.',
+              'Onze server rondt de plaats af op een raster van ongeveer 30 bij 20 kilometer en vraagt voor dat vak de weersverwachting op bij het Noorse meteorologische instituut (MET Norway). MET Norway krijgt uw IP-adres niet.',
             ]}
           />
           <p className="text-gray-700 leading-relaxed mt-4">
-            Wij slaan uw locatie niet op. De server onthoudt per vak een uur lang alleen de verwachting, zonder te
+            Wij slaan uw locatie niet op. De server onthoudt per vak ongeveer een uur alleen de verwachting, zonder te
             weten wie erom vroeg. Lukt het opvragen niet, dan schat de calculator de temperatuur aan de hand van het
             seizoen.
+          </p>
+          <p className="text-sm text-gray-600 leading-relaxed mt-4">
+            Weerdata: gebaseerd op data van{' '}
+            <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+              MET Norway
+            </a>{' '}
+            onder licentie{' '}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              CC BY 4.0
+            </a>
+            . Wij rekenen die verwachting om naar een gemiddelde over de nacht.
           </p>
         </div>
 
