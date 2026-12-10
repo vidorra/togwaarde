@@ -3,6 +3,16 @@ import { useState } from 'react'
 import Layout from '../../components/Layout'
 import Link from 'next/link'
 import { Mail, ArrowRight, Home, Phone, Clock, MapPin, MessageCircle, Send, AlertCircle } from 'lucide-react'
+import { useRecaptcha } from '../../hooks/useRecaptcha.js'
+
+const ONDERWERPEN = {
+  calculator: 'Vraag over de calculator',
+  informatie: 'Vraag over TOG informatie',
+  website: 'Technisch probleem met website',
+  suggestie: 'Suggestie voor verbetering',
+  samenwerking: 'Samenwerking of partnership',
+  anders: 'Anders',
+}
 
 
 export default function ContactPage() {
@@ -14,14 +24,39 @@ export default function ContactPage() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null)
+  const [errorMessage, setErrorMessage] = useState('')
+  const { executeRecaptcha } = useRecaptcha()
 
+  // Verstuurt via dezelfde route als het contactvenster (Resend + reCAPTCHA).
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (isSubmitting) return
     setIsSubmitting(true)
-    
+    setSubmitStatus(null)
+    setErrorMessage('')
+
     try {
-      // Simulate form submission (in real implementation, this would call an API)
-      await new Promise(resolve => setTimeout(resolve, 1000))
+      const recaptchaToken = await executeRecaptcha('contact_form')
+      const response = await fetch('/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: ONDERWERPEN[formData.subject] || formData.subject,
+          message: formData.message,
+          type: 'contact',
+          recaptchaToken
+        })
+      })
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        setErrorMessage(typeof data?.error === 'string' ? data.error : '')
+        setSubmitStatus('error')
+        return
+      }
+
       setSubmitStatus('success')
       setFormData({ name: '', email: '', subject: '', message: '' })
     } catch (error) {
@@ -103,7 +138,7 @@ export default function ContactPage() {
               {submitStatus === 'error' && (
                 <div className="bg-primary/10 border border-red-200 rounded-lg p-4 mb-6">
                   <p className="text-red-800">
-                    ❌ Er is iets misgegaan. Probeer het later opnieuw of stuur een e-mail naar info@vidorra.nl
+                    ❌ {errorMessage || 'Er is iets misgegaan. Probeer het later opnieuw of stuur een e-mail naar info@vidorra.nl'}
                   </p>
                 </div>
               )}
@@ -182,6 +217,7 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="bg-primary hover:bg-primary-hover text-white font-medium py-3 px-6 rounded-lg transition-all inline-flex items-center"
                 >
                   {isSubmitting ? (
