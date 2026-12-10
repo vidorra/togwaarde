@@ -1,6 +1,7 @@
 import Layout from '../../components/Layout'
 import Link from 'next/link'
 import { Shield, ArrowRight, Home, Eye, Cookie, Mail, Lock } from 'lucide-react'
+import { VERANTWOORDELIJKE } from '../../lib/verantwoordelijke'
 
 export const metadata = {
   title: 'Privacy Beleid | TOGWaarde.nl',
@@ -28,7 +29,7 @@ export default function PrivacyBeleidPage() {
             Privacy Beleid
           </h1>
           <p className="text-gray-600">
-            Laatst bijgewerkt: 16 augustus 2025
+            Laatst bijgewerkt: 10 december 2026
           </p>
         </div>
 
@@ -38,6 +39,20 @@ export default function PrivacyBeleidPage() {
             Bij TOGWaarde.nl respecteren wij uw privacy en zijn wij transparant over hoe wij omgaan met uw persoonlijke gegevens. 
             Dit privacybeleid legt uit welke gegevens wij verzamelen, hoe wij deze gebruiken en welke rechten u heeft volgens de 
             Algemene Verordening Gegevensbescherming (AVG).
+          </p>
+        </div>
+
+        {/* Verantwoordelijke */}
+        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
+          <h2 className="text-lg font-medium text-gray-800 mb-4">
+            Wie is verantwoordelijk?
+          </h2>
+          <p className="text-gray-700 leading-relaxed">
+            De verwerkingen in dit privacybeleid vallen onder {VERANTWOORDELIJKE.naam} ({VERANTWOORDELIJKE.rechtsvorm}),{' '}
+            {VERANTWOORDELIJKE.adres}, ingeschreven bij de Kamer van Koophandel onder nummer{' '}
+            {VERANTWOORDELIJKE.kvk}. Een vraag over uw gegevens stelt u via het{' '}
+            <Link href="/contact/" className="text-primary hover:underline">contactformulier</Link> of per e-mail
+            aan info@vidorra.nl.
           </p>
         </div>
 
