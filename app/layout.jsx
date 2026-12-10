@@ -67,11 +67,6 @@ export default function RootLayout({ children }) {
               "name": "TOGWaarde.nl",
               "description": "Gratis TOG waarde calculator voor veilige babyslaap",
               "url": "https://togwaarde.nl",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://togwaarde.nl/search?q={search_term_string}",
-                "query-input": "required name=search_term_string"
-              },
               "publisher": {
                 "@type": "Organization",
                 "name": "Webbureau Noord"
