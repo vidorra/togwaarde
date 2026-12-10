@@ -1,5 +1,6 @@
 import './globals.css'
 import Script from 'next/script'
+import { Lexend_Deca, Funnel_Sans } from 'next/font/google'
 import ConsentBanner from '../components/ConsentBanner'
 import UmamiScript from '../components/UmamiScript'
 import ViewBeacon from '../components/ViewBeacon'
@@ -14,6 +15,12 @@ import { initWebVitals } from '../lib/analytics'
  * weer achter de banner (Consent Mode v2). Alle code blijft daarvoor staan.
  */
 const COOKIE_TRACKERS_ENABLED = false
+
+// De lettertypen haalt Next bij de build op en serveert ze vanaf togwaarde.nl
+// zelf: de browser van een bezoeker maakt geen verbinding met Google Fonts.
+// Staat in het privacybeleid; gaan ze ooit weer extern, pas dat dan aan.
+const lexendDeca = Lexend_Deca({ subsets: ['latin'], display: 'swap', variable: '--font-lexend-deca' })
+const funnelSans = Funnel_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-funnel-sans' })
 
 export const viewport = {
   width: 'device-width',
@@ -55,7 +62,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="nl">
+    <html lang="nl" className={`${lexendDeca.variable} ${funnelSans.variable}`}>
       <head>
         {/* Structured Data */}
         <script

@@ -20,9 +20,9 @@ module.exports = {
         'text-secondary': '#666666'
       },
       fontFamily: {
-        sans: ['Lexend Deca', 'sans-serif'],
-        display: ['Funnel Sans', 'sans-serif'],
-        body: ['Lexend Deca', 'sans-serif']
+        sans: ['var(--font-lexend-deca)', 'sans-serif'],
+        display: ['var(--font-funnel-sans)', 'sans-serif'],
+        body: ['var(--font-lexend-deca)', 'sans-serif']
       },
       animation: {
         'in': 'fadeIn 0.3s ease-in-out',

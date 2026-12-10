@@ -44,7 +44,6 @@ const getCSPHeader = (nonce) => {
     'style-src': [
       "'self'",
       "'unsafe-inline'", // Required for Tailwind CSS
-      'https://fonts.googleapis.com',
     ],
     'img-src': [
       "'self'",
@@ -65,7 +64,6 @@ const getCSPHeader = (nonce) => {
     ],
     'font-src': [
       "'self'",
-      'https://fonts.gstatic.com',
     ],
     'connect-src': [
       "'self'",
