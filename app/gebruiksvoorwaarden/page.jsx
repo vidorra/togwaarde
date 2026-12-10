@@ -28,7 +28,7 @@ export default function GebruiksvoorwaardenPage() {
             Gebruiksvoorwaarden
           </h1>
           <p className="text-gray-600">
-            Laatst bijgewerkt: 16 augustus 2025
+            Laatst bijgewerkt: 10 december 2026
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export default function GebruiksvoorwaardenPage() {
                 </li>
               <li className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Bij twijfel over de voeding van uw baby, zoek professionele hulp</span>
+                  <span>Twijfelt u over de slaap of gezondheid van uw baby, vraag dan advies aan het consultatiebureau of de huisarts</span>
                 </li>
               <li className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
@@ -91,10 +91,6 @@ export default function GebruiksvoorwaardenPage() {
                 </li>
                 <li className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Voedingsschema's per leeftijd</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
                   <span>Kennisbank met praktische tips</span>
                 </li>
                 <li className="flex items-center space-x-2">
@@ -109,19 +105,19 @@ export default function GebruiksvoorwaardenPage() {
               <ul className="space-y-2 text-sm text-gray-600">
                 <li className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Nederlandse Voedingscentrum richtlijnen</span>
+                  <span>VeiligheidNL</span>
                 </li>
                 <li className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>NCJ (Nederlandse Centrum Jeugdgezondheid)</span>
+                  <span>NCJ (Nederlands Centrum Jeugdgezondheid)</span>
                 </li>
                 <li className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Nederlandse Vereniging voor Kindergeneeskunde</span>
+                  <span>NHS (Engelse gezondheidszorg)</span>
                 </li>
                 <li className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>EU verordening 2016/127 voor zuigelingenvoeding</span>
+                  <span>The Lullaby Trust (Engelse stichting voor veilig slapen)</span>
                 </li>
               </ul>
             </div>

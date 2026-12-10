@@ -113,7 +113,7 @@ export default function ContactPage() {
             </div>
             <div className="bg-white/50 rounded-lg p-3">
               <h3 className="font-medium text-amber-800 mb-1">Consultatiebureau</h3>
-              <p className="text-sm text-amber-700">Voor vragen over voeding en groei</p>
+              <p className="text-sm text-amber-700">Voor vragen over slapen, groei en ontwikkeling</p>
             </div>
           </div>
         </div>
@@ -335,9 +335,9 @@ export default function ContactPage() {
             </div>
             
             <div className="text-center p-4 bg-gray-50 rounded-xl">
-              <Mail className="w-8 h-8 text-primary mx-auto mb-2" />
-              <h3 className="font-medium text-gray-800 mb-1">Lactatiekundige</h3>
-              <p className="text-sm text-gray-600">Voor vragen over voeding en overstap naar fles</p>
+              <Clock className="w-8 h-8 text-primary mx-auto mb-2" />
+              <h3 className="font-medium text-gray-800 mb-1">Huisartsenpost</h3>
+              <p className="text-sm text-gray-600">Buiten kantoortijd, als het niet kan wachten tot de huisarts weer open is</p>
             </div>
           </div>
         </div>
