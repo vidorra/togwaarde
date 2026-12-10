@@ -1,6 +1,6 @@
 import Layout from '../../components/Layout'
 import Link from 'next/link'
-import { Shield, ArrowRight, Home, Eye, Cookie, Mail, Lock, BarChart3, Globe } from 'lucide-react'
+import { Shield, ArrowRight, Home, Eye, Cookie, Mail, Lock, BarChart3, Globe, Thermometer } from 'lucide-react'
 import { VERANTWOORDELIJKE } from '../../lib/verantwoordelijke'
 
 // Datum waarop deze tekst voor het laatst naast de code is gelegd.
@@ -8,7 +8,7 @@ const NAGEKEKEN = '10 december 2026'
 
 export const metadata = {
   title: 'Privacy Beleid | TOGWaarde.nl',
-  description: 'Welke gegevens TOGWaarde.nl verwerkt: cookieloze bezoekersstatistieken, anonieme tellingen en het contactformulier.',
+  description: 'Welke gegevens TOGWaarde.nl verwerkt: cookieloze bezoekersstatistieken, anonieme tellingen, de weersverwachting in de calculator en het contactformulier.',
 }
 
 const kaart = 'bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6'
@@ -150,10 +150,41 @@ export default function PrivacyBeleidPage() {
             <Cookie className="w-5 h-5 mr-2 text-primary" />
             Wat uw browser onthoudt
           </h2>
-          <p className="text-gray-700 leading-relaxed">
-            Wij plaatsen geen cookies. Wel bewaren wij één kleine waarde in de opslag van uw eigen browser: of uw
-            bezoek al geteld is. Die waarde blijft op uw toestel, wordt niet doorgestuurd en verdwijnt als u het
-            tabblad sluit.
+          <p className="text-gray-700 leading-relaxed mb-4">
+            Wij plaatsen geen cookies. Wel bewaart uw browser een paar gegevens in zijn eigen opslag:
+          </p>
+          <Lijst
+            items={[
+              'of uw bezoek al geteld is. Dat verdwijnt als u het tabblad sluit;',
+              'de regio en de buitentemperatuur voor de calculator, zie hieronder.',
+            ]}
+          />
+          <p className="text-gray-700 leading-relaxed mt-4">
+            Die gegevens blijven op uw toestel en komen niet op onze server. U kunt ze wissen via de instellingen van
+            uw browser.
+          </p>
+        </div>
+
+        {/* Buitentemperatuur */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <Thermometer className="w-5 h-5 mr-2 text-primary" />
+            De buitentemperatuur in de calculator
+          </h2>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            De calculator toont de verwachte buitentemperatuur van vannacht. Daarvoor gebeurt het volgende in uw
+            browser:
+          </p>
+          <Lijst
+            items={[
+              'Uw browser vraagt bij ipapi.co in welke regio u ongeveer bent. ipapi.co ontvangt daarvoor uw IP-adres en stuurt een plaats bij benadering terug.',
+              'Met de coördinaten van die plaats haalt uw browser de weersverwachting op bij Open-Meteo. Ook Open-Meteo ontvangt daarbij uw IP-adres.',
+              'Uw browser bewaart de regio en de temperatuur, zodat dit niet bij elk bezoek opnieuw hoeft. Na een dag (regio) of een uur (temperatuur) vraagt hij ze opnieuw op.',
+            ]}
+          />
+          <p className="text-gray-700 leading-relaxed mt-4">
+            Wij ontvangen uw locatie niet en slaan haar niet op. Lukt het opvragen niet, dan schat de calculator de
+            temperatuur aan de hand van het seizoen.
           </p>
         </div>
 
@@ -187,7 +218,6 @@ export default function PrivacyBeleidPage() {
             items={[
               'De site draait op een server van Hetzner in de Europese Unie. Zoals bij elke website ontvangt de server technische gegevens zoals uw IP-adres om de pagina te kunnen tonen.',
               'Het verkeer loopt via Cloudflare, dat de site beschermt en sneller maakt. Ook Cloudflare ontvangt daarbij technische gegevens zoals uw IP-adres.',
-              'De lettertypen van de site komen van Google Fonts. Uw browser haalt ze daar op, waarbij Google uw IP-adres en gegevens over uw browser ontvangt.',
               'Op sommige pagina’s tonen wij producten van webwinkels zoals bol. De productfoto’s komen van de servers van die winkels, die daarbij technische gegevens zoals uw IP-adres ontvangen. Wij laden geen scripts van die winkels. Klikt u door, dan geldt op hun site hun eigen privacybeleid.',
             ]}
           />
