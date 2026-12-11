@@ -237,7 +237,7 @@ export default function ContactPage() {
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-xs text-gray-500">
                   * Verplichte velden. Door dit formulier te versturen gaat u akkoord met ons{' '}
-                  <Link href="/privacy-beleid" className="text-primary hover:underline">
+                  <Link href="/privacy-beleid/" className="text-primary hover:underline">
                     privacybeleid
                   </Link>.
                 </p>
@@ -269,19 +269,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Response Times */}
-            <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-              <h3 className="font-medium text-gray-800 mb-4 flex items-center">
-                <Clock className="w-5 h-5 mr-2 text-primary" />
-                Reactietijd
-              </h3>
-              <div className="space-y-2 text-sm text-gray-600">
-                <p>• <strong>Algemene vragen:</strong> Binnen 2 werkdagen</p>
-                <p>• <strong>Technische problemen:</strong> Binnen 1 werkdag</p>
-                <p>• <strong>Privacy verzoeken:</strong> Binnen 30 dagen (wettelijk)</p>
-              </div>
-            </div>
-
             {/* FAQ Link */}
             <div className="bg-blue-50 rounded-2xl border border-blue-200 p-6">
               <h3 className="font-medium text-blue-800 mb-3">Veelgestelde vragen</h3>
@@ -289,29 +276,12 @@ export default function ContactPage() {
                 Misschien staat uw vraag al beantwoord in onze FAQ sectie.
               </p>
               <Link 
-                href="/faq"
+                href="/faq/"
                 className="bg-blue-100 hover:bg-blue-200 text-blue-800 font-medium py-2 px-4 rounded-lg transition-colors inline-flex items-center"
               >
                 <ArrowRight className="w-4 h-4 mr-2" />
                 Bekijk FAQ
               </Link>
-            </div>
-
-            {/* Support Hours */}
-            <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-              <h3 className="font-medium text-gray-800 mb-4">
-                Wanneer zijn wij bereikbaar?
-              </h3>
-              <div className="space-y-2 text-sm text-gray-600">
-                <p>• <strong>Maandag - Vrijdag:</strong> 9:00 - 17:00</p>
-                <p>• <strong>Weekend:</strong> Beperkte beschikbaarheid</p>
-                <p>• <strong>Feestdagen:</strong> Gesloten</p>
-              </div>
-              <div className="mt-3 pt-3 border-t border-gray-200">
-                <p className="text-xs text-gray-500">
-                  Wij werken vanuit Nederland (CET/CEST tijdzone)
-                </p>
-              </div>
             </div>
           </div>
         </div>

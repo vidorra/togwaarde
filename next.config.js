@@ -183,21 +183,6 @@ const nextConfig = {
         ]
       },
 
-      // API Docs: Cache for 1 hour
-      {
-        source: '/api/docs',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=3600'
-          },
-          {
-            key: 'Access-Control-Allow-Origin',
-            value: 'https://togwaarde.nl'
-          }
-        ]
-      },
-
       // ========== TEXT FILES (24 hour cache) ==========
       {
         source: '/robots.txt',
