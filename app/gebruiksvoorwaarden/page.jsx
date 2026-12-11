@@ -1,11 +1,21 @@
 import Layout from '../../components/Layout'
 import Link from 'next/link'
-import { FileText, ArrowRight, Home, AlertTriangle, Scale, Shield, Info } from 'lucide-react'
+import { FileText, ArrowRight, Home, AlertTriangle, Building2, Calculator, ShoppingBag, Scale, Copyright, Mail, Shield } from 'lucide-react'
+import { VERANTWOORDELIJKE } from '../../lib/verantwoordelijke'
+
+// Datum waarop deze tekst voor het laatst naast de site is gelegd.
+const NAGEKEKEN = '11 december 2026'
 
 export const metadata = {
   title: 'Gebruiksvoorwaarden | TOGWaarde.nl',
-  description: 'Gebruiksvoorwaarden van TOGWaarde.nl - Voorwaarden voor het gebruik van onze TOG calculator en informatie.',
+  description: 'De voorwaarden voor het gebruik van de TOG-calculator en de artikelen op TOGWaarde.nl: wie de site maakt, hoe productlinks werken en waar u met vragen terechtkunt.',
+  alternates: { canonical: '/gebruiksvoorwaarden/' },
 }
+
+const kaart = 'bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6'
+const kop = 'text-lg font-medium text-gray-800 mb-4 flex items-center'
+const tekst = 'space-y-3 text-gray-700 leading-relaxed'
+const link = 'text-primary hover:underline'
 
 export default function GebruiksvoorwaardenPage() {
   return (
@@ -27,332 +37,179 @@ export default function GebruiksvoorwaardenPage() {
             <FileText className="w-6 h-6 mr-3 text-primary" />
             Gebruiksvoorwaarden
           </h1>
-          <p className="text-gray-600">
-            Laatst bijgewerkt: 10 december 2026
-          </p>
+          <p className="text-gray-600">Laatst bijgewerkt: {NAGEKEKEN}</p>
         </div>
 
-        {/* Belangrijke disclaimer */}
-        <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
-          <h2 className="text-lg font-medium text-amber-800 mb-4 flex items-center">
-            <AlertTriangle className="w-5 h-5 mr-2" />
-            Belangrijke medische disclaimer
-          </h2>
-          <div className="space-y-3 text-amber-800">
-            <p className="font-medium">
-              TOGWaarde.nl is een informatieve website en vervangt GEEN medisch advies.
-            </p>
-            <ul className="space-y-1 text-sm">
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Raadpleeg altijd uw kinderarts of consultatiebureau voor persoonlijk advies</span>
-                </li>
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>De calculator geeft richtlijnen, maar elk kind is uniek</span>
-                </li>
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Twijfelt u over de slaap of gezondheid van uw baby, vraag dan advies aan het consultatiebureau of de huisarts</span>
-                </li>
-              <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Wij zijn niet aansprakelijk voor gevolgen van het gebruik van onze informatie</span>
-                </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Intro */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
+        <div className={kaart}>
           <p className="text-gray-700 leading-relaxed">
-            Door gebruik te maken van TOGWaarde.nl stemt u in met deze gebruiksvoorwaarden. 
-            Deze voorwaarden zijn van toepassing op alle diensten en informatie die wij aanbieden via onze website.
+            Deze voorwaarden gelden voor iedereen die TOGWaarde.nl bezoekt of de TOG-calculator gebruikt. Het gebruik
+            van de site is gratis en u hoeft geen account aan te maken.
           </p>
         </div>
 
-        {/* Diensten */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Onze diensten
+        {/* Wie */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <Building2 className="w-5 h-5 mr-2 text-primary" />
+            Wie de site maakt
           </h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-medium text-gray-800 mb-3">Wat wij aanbieden:</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Gratis TOG calculator</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Educatieve informatie over TOG-waardes en veilig slapen</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Kennisbank met praktische tips</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Veelgestelde vragen en antwoorden</span>
-                </li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 className="font-medium text-gray-800 mb-3">Bronnen van informatie:</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>VeiligheidNL</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>NCJ (Nederlands Centrum Jeugdgezondheid)</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>NHS (Engelse gezondheidszorg)</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>The Lullaby Trust (Engelse stichting voor veilig slapen)</span>
-                </li>
-              </ul>
-            </div>
+          <p className="text-gray-700 leading-relaxed">
+            TOGWaarde.nl is een website van {VERANTWOORDELIJKE.naam} ({VERANTWOORDELIJKE.rechtsvorm}),{' '}
+            {VERANTWOORDELIJKE.adres}, ingeschreven bij de Kamer van Koophandel onder nummer {VERANTWOORDELIJKE.kvk}.
+            U bereikt ons via het{' '}
+            <Link href="/contact/" className={link}>contactformulier</Link> of per e-mail aan info@vidorra.nl.
+          </p>
+        </div>
+
+        {/* Medisch */}
+        <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6">
+          <h2 className="text-lg font-medium text-amber-800 mb-3 flex items-center">
+            <AlertTriangle className="w-5 h-5 mr-2" />
+            Algemene informatie
+          </h2>
+          <div className="space-y-3 text-amber-800 leading-relaxed">
+            <p>
+              De calculator en de artikelen geven algemene informatie over TOG-waarden en veilig slapen. Ze zijn geen
+              medisch advies. Twijfelt u over uw baby, neem dan contact op met het consultatiebureau of de huisarts.
+            </p>
+            <p>
+              Waar de calculator wel en geen rekening mee houdt, leest u in de{' '}
+              <Link href="/medische-disclaimer/" className="underline hover:no-underline">medische disclaimer</Link>.
+            </p>
           </div>
         </div>
 
-        {/* Gebruik van de website */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 flex items-center">
-            <Scale className="w-5 h-5 mr-2 text-primary" />
-            Gebruik van de website
+        {/* Gebruik */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <Calculator className="w-5 h-5 mr-2 text-primary" />
+            Gebruik van de site
           </h2>
-          
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-medium text-gray-800 mb-2">Toegestaan gebruik:</h3>
-              <ul className="space-y-1 text-sm text-gray-600 ml-4">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Persoonlijk, niet-commercieel gebruik</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Informatieve doeleinden voor veilig babyslapen</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Delen van links naar onze website</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Gebruik van de calculator voor uw eigen baby</span>
-                </li>
-              </ul>
-            </div>
-            
-            <div>
-              <h3 className="font-medium text-gray-800 mb-2">Niet toegestaan:</h3>
-              <ul className="space-y-1 text-sm text-gray-600 ml-4">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Commercieel gebruik zonder toestemming</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Kopiëren van onze content zonder bronvermelding</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Misbruik van de website of diensten</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Inbreuk maken op rechten van anderen</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Spam of ongewenste berichten verzenden</span>
-                </li>
-              </ul>
-            </div>
+          <div className={tekst}>
+            <p>
+              U mag de calculator en de artikelen gebruiken voor uzelf en uw gezin, en u mag naar elke pagina linken.
+            </p>
+            <p>Zonder onze toestemming mag u niet:</p>
+            <ul className="space-y-2">
+              <li className="flex items-start space-x-2">
+                <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-2"></div>
+                <span>teksten of de calculator overnemen op een andere website of in een app;</span>
+              </li>
+              <li className="flex items-start space-x-2">
+                <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-2"></div>
+                <span>de site automatisch en op grote schaal uitlezen, of zo vaak opvragen dat hij voor anderen trager wordt;</span>
+              </li>
+              <li className="flex items-start space-x-2">
+                <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-2"></div>
+                <span>het contactformulier gebruiken voor reclame of andere ongevraagde berichten.</span>
+              </li>
+            </ul>
+            <p>
+              Verkeer dat de site overbelast, kunnen wij tijdelijk weigeren.
+            </p>
           </div>
         </div>
 
-        {/* Intellectueel eigendom */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Intellectueel eigendom
+        {/* Productlinks */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <ShoppingBag className="w-5 h-5 mr-2 text-primary" />
+            Productlinks en prijzen
           </h2>
-          
-          <div className="space-y-3">
-            <div className="border-l-4 border-primary pl-4">
-              <h3 className="font-medium text-gray-800 mb-1">Onze content:</h3>
-              <p className="text-sm text-gray-600">
-                Alle teksten, afbeeldingen, logo's en calculator functionaliteit zijn eigendom van TOGWaarde.nl 
-                of gebruikt met toestemming van derden.
-              </p>
-            </div>
-            
-            <div className="border-l-4 border-green-500 pl-4">
-              <h3 className="font-medium text-gray-800 mb-1">Gebruik toegestaan mits:</h3>
-              <p className="text-sm text-gray-600">
-                U mag onze content citeren of delen mits u een duidelijke bronvermelding toevoegt en linkt naar onze website.
-              </p>
-            </div>
+          <div className={tekst}>
+            <p>
+              Bij sommige artikelen tonen wij slaapzakken en andere producten met een link naar een webwinkel, zoals
+              bol. Koopt u via zo&apos;n link, dan krijgen wij mogelijk een commissie van de winkel. U betaalt daarvoor
+              niets extra.
+            </p>
+            <p>
+              Een aankoop sluit u met de webwinkel. Voor de bestelling en de levering gelden de voorwaarden van die
+              winkel; wij zijn daarbij geen partij. Prijzen op onze site kunnen afwijken van de
+              prijs in de winkel. De prijs bij de winkel op het moment van bestellen geldt.
+            </p>
+            <p>
+              Hoe wij producten kiezen en prijzen bijhouden, staat in de{' '}
+              <Link href="/affiliate-disclaimer/" className={link}>affiliate-disclaimer</Link>.
+            </p>
           </div>
         </div>
 
-        {/* Betrouwbaarheid informatie */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 flex items-center">
-            <Info className="w-5 h-5 mr-2 text-primary" />
-            Betrouwbaarheid van informatie
+        {/* Rechten */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <Copyright className="w-5 h-5 mr-2 text-primary" />
+            Teksten en afbeeldingen
           </h2>
-          
-          <div className="space-y-4">
-            <div className="bg-blue-50 rounded-xl p-4 border border-blue-200">
-              <h3 className="font-medium text-blue-800 mb-2">Wat wij garanderen:</h3>
-              <ul className="space-y-1 text-sm text-blue-700">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Informatie gebaseerd op officiële Nederlandse richtlijnen</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Regelmatige updates van content</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Zorgvuldige controle van medische informatie</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Verwijzing naar betrouwbare bronnen</span>
-                </li>
-              </ul>
-            </div>
-            
-            <div className="bg-amber-50 rounded-xl p-4 border border-amber-200">
-              <h3 className="font-medium text-amber-800 mb-2">Belangrijk om te weten:</h3>
-              <ul className="space-y-1 text-sm text-amber-700">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Informatie kan veranderen door nieuwe inzichten</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Elk kind is uniek en kan afwijken van gemiddelden</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Bij twijfel altijd professionele hulp zoeken</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Wij zijn geen vervanging voor medisch advies</span>
-                </li>
-              </ul>
-            </div>
+          <div className={tekst}>
+            <p>
+              De teksten, de afbeeldingen en de opzet van de calculator zijn van ons, tenzij er iets anders bij staat.
+              Productfoto&apos;s komen van de webwinkels en fabrikanten. Merknamen zijn van hun eigenaren.
+            </p>
+            <p>
+              Een kort citaat mag, met een duidelijke bronvermelding en een link naar de pagina waar het vandaan komt.
+              Wilt u meer overnemen, vraag het ons dan eerst.
+            </p>
           </div>
         </div>
 
         {/* Aansprakelijkheid */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Beperking van aansprakelijkheid
+        <div className={kaart}>
+          <h2 className={kop}>
+            <Scale className="w-5 h-5 mr-2 text-primary" />
+            Aansprakelijkheid
           </h2>
-          
-          <div className="space-y-3">
-            <p className="text-gray-700">
-              TOGWaarde.nl streeft naar juiste en actuele informatie, maar kan niet garanderen dat alle informatie 
-              volledig, juist of geschikt is voor uw specifieke situatie.
+          <div className={tekst}>
+            <p>
+              Wij doen ons best om de informatie op TOGWaarde.nl juist te houden, maar kunnen niet garanderen dat elke
+              tekst foutloos en actueel is. Adviezen over veilig slapen veranderen soms.
             </p>
-            
-            <div className="bg-primary/10 rounded-xl p-4 border border-red-200">
-              <h3 className="font-medium text-red-800 mb-2">Wij zijn niet aansprakelijk voor:</h3>
-              <ul className="space-y-1 text-sm text-primary">
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Directe of indirecte schade door gebruik van onze website</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Gevolgen van het volgen van onze adviezen</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Problemen door onjuiste invoer in de calculator</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Technische problemen of tijdelijke uitval</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                  <span>Content van externe websites waarnaar wij linken</span>
-                </li>
-              </ul>
-            </div>
+            <p>
+              Voor zover de wet dat toestaat, zijn wij niet aansprakelijk voor schade door het gebruik van de site of de
+              informatie erop. Dat geldt ook voor schade doordat de site tijdelijk niet werkt, en voor
+              de inhoud van websites waar wij naar linken. Deze beperking geldt niet bij opzet of bewuste roekeloosheid
+              van onze kant.
+            </p>
           </div>
         </div>
 
         {/* Privacy */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 flex items-center">
+        <div className={kaart}>
+          <h2 className={kop}>
             <Shield className="w-5 h-5 mr-2 text-primary" />
-            Privacy en gegevens
+            Privacy
           </h2>
-          
-          <p className="text-gray-700 mb-4">
-            Het gebruik van onze website is onderworpen aan ons privacybeleid. 
-            Door onze website te gebruiken, stemt u in met de verwerking van uw gegevens zoals beschreven in het privacybeleid.
+          <p className="text-gray-700 leading-relaxed">
+            Welke gegevens wij verwerken als u de site bezoekt of het contactformulier gebruikt, staat in het{' '}
+            <Link href="/privacy-beleid/" className={link}>privacybeleid</Link>.
           </p>
-          
-          <Link 
-            href="/privacy-beleid"
-            className="bg-primary hover:bg-primary-hover text-white font-medium py-2 px-4 rounded-lg transition-colors inline-flex items-center"
-          >
-            <ArrowRight className="w-4 h-4 mr-2" />
-            Lees ons privacybeleid
-          </Link>
         </div>
 
-        {/* Wijzigingen */}
-        <div className="bg-white/80 backdrop-blur rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">
-            Wijzigingen in voorwaarden
+        {/* Wijzigingen en recht */}
+        <div className={kaart}>
+          <h2 className={kop}>
+            <FileText className="w-5 h-5 mr-2 text-primary" />
+            Wijzigingen en toepasselijk recht
           </h2>
-          
-          <div className="space-y-3">
-            <p className="text-gray-700">
-              Wij behouden ons het recht voor om deze gebruiksvoorwaarden te wijzigen. 
-              Wijzigingen worden aangekondigd op deze pagina met een nieuwe datum.
+          <div className={tekst}>
+            <p>
+              Wij kunnen deze voorwaarden aanpassen, bijvoorbeeld als de site verandert. De datum bovenaan laat zien
+              wanneer dat voor het laatst is gebeurd.
             </p>
-            
-            <div className="bg-blue-50 rounded-xl p-4 border border-blue-200">
-              <p className="text-sm text-blue-800">
-                <strong>Tip:</strong> Bookmark deze pagina en controleer regelmatig op updates. 
-                Door verder gebruik te maken van onze website na wijzigingen, accepteert u de nieuwe voorwaarden.
-              </p>
-            </div>
+            <p>Op deze voorwaarden en het gebruik van de site is Nederlands recht van toepassing.</p>
           </div>
         </div>
 
         {/* Contact */}
-        <div className="bg-primary-gradient rounded-2xl p-6 text-white">
-          <h2 className="font-medium text-lg mb-4">
+        <div className="bg-primary rounded-2xl p-6 text-white">
+          <h2 className="font-medium text-lg mb-2 flex items-center">
+            <Mail className="w-5 h-5 mr-2" />
             Vragen over deze voorwaarden?
           </h2>
           <p className="text-white/90 mb-4">
-            Heeft u vragen over deze gebruiksvoorwaarden of over het gebruik van onze website? 
-            Neem dan contact met ons op.
+            Stuur ons een bericht via de contactpagina.
           </p>
-          <Link 
-            href="/contact"
+          <Link
+            href="/contact/"
             className="bg-white/20 hover:bg-white/30 backdrop-blur text-white font-medium py-3 px-6 rounded-xl transition-all inline-flex items-center"
           >
             <ArrowRight className="w-5 h-5 mr-2" />

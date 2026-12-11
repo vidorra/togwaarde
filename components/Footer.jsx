@@ -77,6 +77,7 @@ export default function Footer() {
                 <Link href="/affiliate-disclaimer" className="block hover:text-primary transition-colors">Affiliate-disclaimer</Link>
                 <Link href="/medische-disclaimer/" className="block hover:text-primary transition-colors">Medische disclaimer</Link>
                 <Link href="/privacy-beleid" className="block hover:text-primary transition-colors">Privacy beleid</Link>
+                <Link href="/gebruiksvoorwaarden/" className="block hover:text-primary transition-colors">Gebruiksvoorwaarden</Link>
                 <button
                   onClick={() => window.dispatchEvent(new Event('open-cookie-consent'))}
                   className="block hover:text-primary transition-colors text-left"
